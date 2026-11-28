@@ -2,7 +2,7 @@ server:
    port: 8082
 
 app:
-  service-name: Python Course
+  service-name: python-course
 
 eureka:
   client:
