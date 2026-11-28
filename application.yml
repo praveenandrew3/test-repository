@@ -1,0 +1,8 @@
+spring:
+  datasource:
+    username: root
+    password: Unqi@2026Batch
+    url: jdbc:mysql://localhost:3306/unique_tech
+
+app:
+  message: "Welcome to Swiggy!"
