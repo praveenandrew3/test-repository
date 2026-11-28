@@ -12,12 +12,12 @@ spring:
           enabled: true  # ✅ Auto-find services from Eureka!
           lower-case-service-id: true
       routes:
-        - id: python-service
+        - id: python-course
           uri: lb://PYTHON-COURSE  # ✅ lb:// = LoadBalancer! NO Port!
           predicates:
             - Path=/python/**  # ✅ If URL starts with /python, go to Python!
 
-        - id: java-service
+        - id: java-source
           uri: lb://JAVA-COURSE  # ✅ NO Port!
           predicates:
             - Path=/java/**  # ✅ If URL starts with /java, go to Java!
