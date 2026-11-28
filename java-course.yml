@@ -2,7 +2,7 @@ server:
    port: 8081
 
 app:
-  service-name: Java Course
+  service-name: java-course
 
   eureka:
   client:
