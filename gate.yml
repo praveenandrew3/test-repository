@@ -1,0 +1,28 @@
+server:
+  port: 8080  # ✅ Gateway Port!
+
+spring:
+  application:
+    name: gateway
+
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true  # ✅ Auto-find services from Eureka!
+          lower-case-service-id: true
+      routes:
+        - id: python-service
+          uri: lb://PYTHON-COURSE  # ✅ lb:// = LoadBalancer! NO Port!
+          predicates:
+            - Path=/python/**  # ✅ If URL starts with /python, go to Python!
+
+        - id: java-service
+          uri: lb://JAVA-COURSE  # ✅ NO Port!
+          predicates:
+            - Path=/java/**  # ✅ If URL starts with /java, go to Java!
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
